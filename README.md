@@ -2,8 +2,8 @@
 
 **Which components you ship can no longer receive security updates?**
 
-On **9 December 2026** the EU's new Product Liability Directive — Directive (EU) 2024/2853 —
-starts applying to products placed on the EU market. It replaces the 1985 directive, and the
+In **December 2026** the EU's new Product Liability Directive — Directive (EU) 2024/2853 —
+took effect across the EU market, replacing the 1985 directive. The
 change that matters to software teams is simple:
 
 > **Software, SaaS and AI systems are "products".**
@@ -14,7 +14,7 @@ also narrows the old "the defect appeared later" defence where the manufacturer 
 the product through updates, and it treats the **failure to supply the security updates needed to
 keep a product safe** as something that can evidence defectiveness.
 
-So one question becomes worth asking deliberately, before December:
+So one question is worth running continuously on every release and substantial update:
 
 > Of everything I ship, what can no longer receive a security update at all?
 
@@ -46,7 +46,7 @@ chmod +x pld-watch
 pld-watch scan                    # scan the current directory
 pld-watch scan /path/to/project   # scan somewhere else
 pld-watch scan --json             # machine-readable, for CI
-pld-watch clock                   # days until the PLD applies
+pld-watch clock                   # show Directive (EU) 2024/2853 in-force status & dates
 ```
 
 **Exit codes:** `0` nothing past end-of-life · `1` at least one component past EOL ·
@@ -79,11 +79,10 @@ The scan tells you what is past end-of-life. It does not tell you whether you ar
 the directive actually requires, or how to keep a record that you can and do supply security
 updates.
 
-If that is the part you need, there is a paid kit — six documents, ~18,500 words, plus a 64-page
-PDF: a scope decision tree (including the free-and-open-source carve-out), what changed from the
-1985 regime, an update-supportability evidence practice, copy-paste policy templates, and a
-two-page board brief. **$149 single-organisation, $490 consultancy licence.**
-<https://cra.toledotechnologies.com/pld/>
+If that is the part you need, two self-serve written kits cover the process side:
+
+- **[EU Product Liability Directive Kit ($149 single-organisation / $490 consultancy)](https://cra.toledotechnologies.com/pld/#buy-pld)** — six editable documents (~18,500 words) plus a 64-page combined PDF: scope decision tree (including the free-and-open-source carve-out and substantial-modification trigger), what changed from the 1985 regime, update-supportability evidence practice, copy-paste policy templates, and a two-page board/insurer brief.
+- **[Vulnerability Handling Starter Pack ($29)](https://cra.toledotechnologies.com/pld/#buy-sp)** — the baseline files and habits a team needs before either regulation is a question: RFC 9116 `security.txt`, disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 files that belong in every repo.
 
 It is not legal advice and says so throughout. Where a question needs a lawyer it says that
 instead of guessing — there are 25 explicit `[VERIFY: ...]` markers. It also tells you that
@@ -93,15 +92,18 @@ tool's output first and decide whether you need the kit at all.
 
 ## Related
 
-Different regulation, different question: the EU Cyber Resilience Act's Article 14 asks whether
-anything you ship is being *actively exploited right now*, on a 24-hour reporting clock. That one
-is [`cra-watch`](https://github.com/ntoledo319/cra-watch).
+Different regulation, different question: the EU Cyber Resilience Act's Article 14 (in force since
+11 September 2026) asks whether anything you ship is being *actively exploited right now*, on a
+24-hour reporting clock:
+
+- **[`cra-watch` (free, MIT CLI & GitHub Action)](https://github.com/ntoledo319/cra-watch)** and **[free browser dependency checker](https://cra.toledotechnologies.com/check/)** — intersect your lockfiles or CycloneDX/SPDX SBOMs with OSV.dev + CISA KEV.
+- **[CRA 24-Hour Reporting Kit ($149)](https://cra.toledotechnologies.com/#buy-cra)** ([free synthetic evidence-log sample](https://cra.toledotechnologies.com/samples/cra-evidence-sample.html)).
 
 ## Further reading
 
-[The EU Cyber Resilience Act and the new Product Liability Directive - what an engineer actually
-has to do](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-cyber-resilience-act-and-the-new-product-liability-directive-what-an-engineer-actually-has-1l2a) - the two dates, the two different questions they ask, real commands against the
-KEV/OSV/endoflife APIs, and the things the law does not say. No account needed to read it.
+- [The EU Product Liability Directive (2024/2853) took effect December 9, 2026: what strict software liability changes for engineering teams](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-product-liability-directive-20242853-took-effect-december-9-2026-what-strict-software-28n5) — post-market software control, end-of-life runtimes, Art. 9 court-ordered evidence disclosure, and Art. 15 EULA non-waiver.
+- [CRA Article 14 on ENISA's Single Reporting Platform: the two final-report clocks teams get backwards](https://dev.to/nicholas_toledo_5a6f9e576/cra-article-14-on-enisas-single-reporting-platform-the-two-final-report-clocks-teams-get-backwards-599m)
+- [The EU Cyber Resilience Act and the new Product Liability Directive — what an engineer actually has to do](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-cyber-resilience-act-and-the-new-product-liability-directive-what-an-engineer-actually-has-1l2a)
 
 ## Licence
 

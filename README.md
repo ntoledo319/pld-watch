@@ -81,8 +81,8 @@ updates.
 
 If that is the part you need, two self-serve written kits cover the process side:
 
-- **[EU Product Liability Directive Kit ($149 single-organisation / $490 consultancy)](https://cra.toledotechnologies.com/pld/#buy-pld)** — six editable documents (~18,500 words) plus a 64-page combined PDF: scope decision tree (including the free-and-open-source carve-out and substantial-modification trigger), what changed from the 1985 regime, update-supportability evidence practice, copy-paste policy templates, and a two-page board/insurer brief.
-- **[Vulnerability Handling Starter Pack ($29)](https://cra.toledotechnologies.com/pld/#buy-sp)** — the baseline files and habits a team needs before either regulation is a question: RFC 9116 `security.txt`, disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 files that belong in every repo.
+- **[EU Product Liability Directive Kit ($149, instant download)](https://toledotechnologies.gumroad.com/l/pld-kit)** — six editable documents (~18,500 words) plus a 64-page combined PDF: scope decision tree (including the free-and-open-source carve-out and substantial-modification trigger), what changed from the 1985 regime, update-supportability evidence practice, copy-paste policy templates, and a two-page board/insurer brief.
+- **[Vulnerability Handling Starter Pack ($29)](https://toledotechnologies.gumroad.com/l/starter-pack)** — the baseline files and habits a team needs before either regulation is a question: RFC 9116 `security.txt`, disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 files that belong in every repo.
 
 It is not legal advice and says so throughout. Where a question needs a lawyer it says that
 instead of guessing — there are 25 explicit `[VERIFY: ...]` markers. It also tells you that
@@ -97,7 +97,7 @@ Different regulation, different question: the EU Cyber Resilience Act's Article 
 24-hour reporting clock:
 
 - **[`cra-watch` (free, MIT CLI & GitHub Action)](https://github.com/ntoledo319/cra-watch)** and **[free browser dependency checker](https://cra.toledotechnologies.com/check/)** — intersect your lockfiles or CycloneDX/SPDX SBOMs with OSV.dev + CISA KEV.
-- **[CRA 24-Hour Reporting Kit ($149)](https://cra.toledotechnologies.com/#buy-cra)** ([free synthetic evidence-log sample](https://cra.toledotechnologies.com/samples/cra-evidence-sample.html)).
+- **[CRA 24-Hour Reporting Kit ($149)](https://toledotechnologies.gumroad.com/l/cra-reporting-kit)** ([free synthetic evidence-log sample](https://cra.toledotechnologies.com/samples/cra-evidence-sample.html)).
 
 ## Further reading
 

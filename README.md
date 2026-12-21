@@ -2,9 +2,9 @@
 
 **Which components you ship can no longer receive security updates?**
 
-In **December 2026** the EU's new Product Liability Directive — Directive (EU) 2024/2853 —
-took effect across the EU market, replacing the 1985 directive. The
-change that matters to software teams is simple:
+For products placed on the EU market or put into service **after 8 December 2026**
+(Directive (EU) 2024/2853, as corrected by Corrigendum 2026/90364), the EU's new Product
+Liability Directive replaces the 1985 directive. The change that matters to software teams is simple:
 
 > **Software, SaaS and AI systems are "products".**
 
@@ -38,6 +38,36 @@ No account, no signup, no API key, no telemetry. Standard library only — Pytho
 curl -fsSL https://raw.githubusercontent.com/ntoledo319/pld-watch/main/pld_watch.py -o pld-watch
 chmod +x pld-watch
 ./pld-watch scan
+```
+
+### In CI (GitHub Action)
+
+Install from [GitHub Marketplace (`pld-watch`)](https://github.com/marketplace/actions/pld-watch):
+
+```yaml
+# .github/workflows/pld-watch.yml
+name: pld-watch
+on:
+  schedule: [{ cron: "0 7 * * 1" }]
+  push:
+jobs:
+  eol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ntoledo319/pld-watch@v1.0.1
+        with:
+          fail-on-eol: "true"
+```
+
+### As a pre-commit hook
+
+```yaml
+repos:
+  - repo: https://github.com/ntoledo319/pld-watch
+    rev: v1.0.1
+    hooks:
+      - id: pld-watch
 ```
 
 ## Use
@@ -81,7 +111,7 @@ updates.
 
 If that is the part you need, two self-serve written kits cover the process side:
 
-- **[EU Product Liability Directive Kit ($149, instant download)](https://toledotechnologies.gumroad.com/l/pld-kit)** — six editable documents (~18,500 words) plus a 64-page combined PDF: scope decision tree (including the free-and-open-source carve-out and substantial-modification trigger), what changed from the 1985 regime, update-supportability evidence practice, copy-paste policy templates, and a two-page board/insurer brief.
+- **[EU Product Liability Directive Kit ($149, instant download)](https://toledotechnologies.gumroad.com/l/pld-kit)** — six editable documents (~18,500 words) plus a 49-page combined PDF and offline review workspace: scope decision tree (including the free-and-open-source carve-out and substantial-modification trigger), what changed from the 1985 regime, update-supportability evidence practice, copy-paste policy templates, and a two-page board/insurer brief.
 - **[Vulnerability Handling Starter Pack ($29)](https://toledotechnologies.gumroad.com/l/starter-pack)** — the baseline files and habits a team needs before either regulation is a question: RFC 9116 `security.txt`, disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 files that belong in every repo.
 
 It is not legal advice and says so throughout. Where a question needs a lawyer it says that
@@ -99,11 +129,13 @@ Different regulation, different question: the EU Cyber Resilience Act's Article 
 - **[`cra-watch` (free, MIT CLI & GitHub Action)](https://github.com/ntoledo319/cra-watch)** and **[free browser dependency checker](https://cra.toledotechnologies.com/check/)** — intersect your lockfiles or CycloneDX/SPDX SBOMs with OSV.dev + CISA KEV.
 - **[CRA 24-Hour Reporting Kit ($149)](https://toledotechnologies.gumroad.com/l/cra-reporting-kit)** ([free synthetic evidence-log sample](https://cra.toledotechnologies.com/samples/cra-evidence-sample.html)).
 
-## Further reading
+## Further reading (EUR-Lex cited guides)
 
-- [The EU Product Liability Directive (2024/2853) took effect December 9, 2026: what strict software liability changes for engineering teams](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-product-liability-directive-20242853-took-effect-december-9-2026-what-strict-software-28n5) — post-market software control, end-of-life runtimes, Art. 9 court-ordered evidence disclosure, and Art. 15 EULA non-waiver.
-- [CRA Article 14 on ENISA's Single Reporting Platform: the two final-report clocks teams get backwards](https://dev.to/nicholas_toledo_5a6f9e576/cra-article-14-on-enisas-single-reporting-platform-the-two-final-report-clocks-teams-get-backwards-599m)
-- [The EU Cyber Resilience Act and the new Product Liability Directive — what an engineer actually has to do](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-cyber-resilience-act-and-the-new-product-liability-directive-what-an-engineer-actually-has-1l2a)
+- [EU Product Liability Directive: are you liable for missing software updates?](https://cra.toledotechnologies.com/pld-software-updates/) — software as a product (Art. 4(1)), Corrigendum 2026/90364 (after 8 Dec 2026), Art. 11(2) missing-updates rule and manufacturer control.
+- [EU Product Liability Directive: disclosure of evidence and burden of proof (Articles 9 & 10)](https://cra.toledotechnologies.com/pld-burden-of-proof/) — court-ordered disclosure, rebuttable presumptions, and Recital 51.
+- [Does the EU CRA or Product Liability Directive apply to open-source software?](https://cra.toledotechnologies.com/open-source-cra/) — commercial vs non-commercial FOSS carve-outs.
+- [CRA Article 14: what goes in the 24-hour, 72-hour and final reports](https://cra.toledotechnologies.com/article-14/) · [Which CSIRT to notify (EU & non-EU)](https://cra.toledotechnologies.com/which-csirt-to-notify/) · [CRA penalties & small-firm relief](https://cra.toledotechnologies.com/cra-penalties/)
+- **Auf Deutsch:** [Alle 11 deutschsprachigen Leitfäden zur EU-Produkthaftung und zum CRA](https://cra.toledotechnologies.com/de/)
 
 ## Licence
 
